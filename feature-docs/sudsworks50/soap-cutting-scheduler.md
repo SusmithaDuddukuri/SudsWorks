@@ -1,0 +1,47 @@
+﻿# Soap Cutting Scheduler
+
+**Feature number:** 29  
+**Module:** `soap-cutting-scheduler.js`
+
+## Purpose
+
+Plan cutting activities, production batches, operator assignments, and completion status.
+
+## Capabilities
+
+- Create new records.
+- Retrieve records by identifier.
+- List all stored records.
+- Update existing records.
+- Remove records.
+- Search records using a predicate.
+- Count stored records.
+
+## Implementation
+
+The module exports the `SoapCuttingScheduler` JavaScript class.
+
+Records are stored in an in-memory `Map` and include an identifier, creation timestamp, and update timestamp.
+
+## Example
+
+``javascript
+const SoapCuttingScheduler = require("./soap-cutting-scheduler");
+
+const manager = new SoapCuttingScheduler();
+
+const record = manager.create({
+    name: "Example record",
+    status: "pending"
+});
+
+console.log(manager.getById(record.id));
+``
+
+## Integration considerations
+
+This module is standalone. Integration with existing SudsWorks screens, APIs, database persistence, authentication, and authorization requires separate implementation.
+
+## Production safeguards
+
+Manufacturing formulas, chemical calculations, safety limits, product claims, and quality-release decisions must be independently validated by qualified personnel. This module does not certify product safety or regulatory compliance.
